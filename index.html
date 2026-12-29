@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>El Cometa  Portal Astronómico</title>
+
+  <meta name="description" content="Portal interactivo de astronomía: simulador de gravedad, calculadoras, galería del sistema solar, IA astronómica, cuestionario de 100 preguntas, juego de asteroides y más.">
+
+  <meta name="keywords" content="astronomía, Venezuela, olimpiada, astronomía caracas, sistema solar, espacio, telescopio, planetas">
+
+  <meta name="author" content="Astronomía Caracas Venezuela">
+
+  <meta property="og:title" content="El Cometa  Portal Astronómico">
+
+  <meta property="og:description" content="Portal interactivo de astronomía">
+
+  <meta name="theme-color" content="#05060a">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>️</text></svg>">
+
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=78">
+
+</head>
+
+<body>
+
+
+
+<div class="header-bar">
+
+  <a href="index.html" class="header-logo">
+
+    <span>Astronomía Caracas</span>
+
+  </a>
+
+  <div class="header-controls">
+
+    <div class="notification-wrapper" id="notificationWrapper">
+
+      <button class="btn-icon" id="notificationBell" aria-label="Notificaciones">
+
+        <svg viewBox="0 0 24 24" width="20" height="20">
+
+          <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/>
+
+        </svg>
+
+        <span class="notification-badge" id="notificationBadge" style="display:none;">0</span>
+
+      </button>
+
+      <div class="notification-dropdown" id="notificationDropdown">
+
+        <div class="notification-dropdown-header">
+
+          <strong>Notificaciones</strong>
+
+          <button class="btn btn-xs btn-secondary" id="markAllNotifRead"> Leídas</button>
+
+        </div>
+
+        <div class="notification-list" id="notificationList"><div style="padding:1rem;color:var(--text-secondary);font-size:0.85rem;">Sin notificaciones</div></div>
+
+      </div>
+
+    </div>
+
+    <button class="btn-icon" id="userBtn" aria-label="Usuario"></button>
+
+    <button class="btn-icon" id="themeToggle" aria-label="Cambiar tema">
+
+      <svg viewBox="0 0 24 24" width="20" height="20">
+
+        <path d="M12 3v1m0 16v1m9-9h-1m-16 0H3m15.32-6.32l-.71-.71M5.38 18.38l-.71-.71M18.32 18.32l-.71-.71M5.38 5.38l-.71-.71M12 7a5 5 0 100 10 5 5 0 000-10z" stroke="currentColor" stroke-width="2" fill="none"/>
+
+      </svg>
+
+    </button>
+
+  </div>
+
+</div>
+
+
+
+<div class="hero cosmos-hero" id="cosmosHero">
+
+<div class="hero-content">
+
+  <div class="hero-eyebrow">El Cometa · Portal Astronómico</div>
+
+  <h1 class="hero-title">Astronomía<span class="hero-title-sub">Caracas · Venezuela</span></h1>
+
+  <p class="hero-hint">Observa, aprende y explora el cosmos: simuladores, calculadoras, aula virtual y más. Astrónomo, nuestra IA, te acompaña en el viaje.</p>
+
+  <div class="hero-meta">
+
+    <span>LAT <b>10.4806° N</b></span>
+
+    <span>LON <b>66.9036° W</b></span>
+
+    <span>ESTADO <b>OPERATIVO</b></span>
+
+    <span>IA <b>ASTRNOMO · ONLINE</b></span>
+
+  </div>
+
+  <div class="hero-cta-row">
+
+    <a href="#main" class="btn btn-primary">Iniciar exploración </a>
+
+    <a href="#" class="btn btn-secondary" data-tab="tab3">Ver planetas</a>
+
+  </div>
+
+</div>
+
+
+
+  <!-- ROBOT ASTRNOMO -->
+
+  <div class="astro-bot" id="astroBot">
+
+    <div class="bot-bubble" id="botBubble" role="status">
+
+      <span id="botBubbleText">¡Hola, explorador! Soy Astrónomo. Toca una sección o pregúntame algo del espacio.</span>
+
+    </div>
+
+    <div class="bot-figure" id="botFigure">
+
+      <div class="bot-halo" aria-hidden="true"></div>
+
+      <svg viewBox="0 0 180 220" class="bot-svg" aria-hidden="true">
+
+        <defs>
+
+          <radialGradient id="botHeadGrad" cx="50%" cy="35%" r="70%">
+
+            <stop offset="0%" stop-color="#eaf5ff"/>
+
+            <stop offset="100%" stop-color="#b7d2ef"/>
+
+          </radialGradient>
+
+          <linearGradient id="botBodyGrad" x1="0" y1="0" x2="0" y2="1">
+
+            <stop offset="0%" stop-color="#f2f7ff"/>
+
+            <stop offset="100%" stop-color="#c2d7ee"/>
+
+          </linearGradient>
+
+        </defs>
+
+        <line x1="90" y1="30" x2="90" y2="12" stroke="#8ea7c4" stroke-width="3" stroke-linecap="round"/>
+
+        <circle class="bot-antenna" cx="90" cy="10" r="5" fill="#a78bfa"/>
+
+        <circle cx="90" cy="66" r="40" fill="url(#botHeadGrad)" stroke="#8ea7c4" stroke-width="2"/>
+
+        <circle cx="90" cy="66" r="33" fill="#8ec9f5" opacity="0.35"/>
+
+        <ellipse cx="90" cy="70" rx="26" ry="22" fill="#0b1220" stroke="#5b6b82" stroke-width="2"/>
+
+        <ellipse class="bot-eye bot-eye-l" cx="80" cy="68" rx="5" ry="6.5" fill="#7dd3fc"/>
+
+        <ellipse class="bot-eye bot-eye-r" cx="100" cy="68" rx="5" ry="6.5" fill="#7dd3fc"/>
+
+        <circle cx="82" cy="65" r="1.8" fill="#fff"/>
+
+        <circle cx="102" cy="65" r="1.8" fill="#fff"/>
+
+        <rect x="62" y="104" width="56" height="72" rx="16" fill="url(#botBodyGrad)" stroke="#8ea7c4" stroke-width="2"/>
+
+        <rect x="72" y="118" width="36" height="24" rx="8" fill="#16233d"/>
+
+        <circle class="bot-btn bot-btn1" cx="81" cy="130" r="4" fill="#f472b6"/>
+
+        <circle class="bot-btn bot-btn2" cx="99" cy="130" r="4" fill="#38bdf8"/>
+
+        <g class="bot-arm bot-arm-r">
+
+          <path d="M118 118 q22 8 24 36" stroke="#c2d7ee" stroke-width="9" stroke-linecap="round" fill="none"/>
+
+          <circle cx="143" cy="158" r="9" fill="url(#botBodyGrad)" stroke="#8ea7c4" stroke-width="2"/>
+
+        </g>
+
+        <g class="bot-arm bot-arm-l">
+
+          <path d="M62 118 q-22 8 -24 36" stroke="#c2d7ee" stroke-width="9" stroke-linecap="round" fill="none"/>
+
+          <circle cx="37" cy="158" r="9" fill="url(#botBodyGrad)" stroke="#8ea7c4" stroke-width="2"/>
+
+        </g>
+
+        <rect x="72" y="174" width="16" height="26" rx="7" fill="url(#botBodyGrad)" stroke="#8ea7c4" stroke-width="2"/>
+
+        <rect x="92" y="174" width="16" height="26" rx="7" fill="url(#botBodyGrad)" stroke="#8ea7c4" stroke-width="2"/>
+
+        <rect x="68" y="197" width="24" height="9" rx="4.5" fill="#8ea7c4"/>
+
+        <rect x="88" y="197" width="24" height="9" rx="4.5" fill="#8ea7c4"/>
+
+      </svg>
+
+      <div class="bot-pedestal" aria-hidden="true">
+
+        <span class="ped-ring"></span>
+
+        <span class="ped-core"></span>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- CHAT IA DEL ROBOT -->
+
+    <div class="bot-chat" id="botChat">
+
+      <div class="chat-box mini-chat" id="chatBox">
+
+        <div class="chat-msg bot"> ¡Hola! Soy Astrónomo. Pregúntame sobre el espacio o usa los botones.</div>
+
+      </div>
+
+      <div class="bot-chat-input">
+
+        <input class="form-input" type="text" id="userQuestion" placeholder="Pregúntale a Astrónomo..." style="flex:1;margin:0;" autocomplete="off">
+
+        <button class="btn btn-primary" id="askBtn" title="Preguntar"></button>
+
+        <button class="btn btn-secondary" id="clearChatBtn" title="Borrar conversación">️</button>
+
+      </div>
+
+      <div class="bot-chat-sugg">
+
+        <button class="suggest-btn" data-q="¿Qué es un agujero negro?">️ Agujero negro</button>
+
+        <button class="suggest-btn" data-q="¿Cómo nace una estrella?">⭐ Estrellas</button>
+
+        <button class="suggest-btn" data-q="¿Hay vida en Marte?"> Vida en Marte</button>
+
+        <button class="suggest-btn" data-q="¿Qué pasó en el Big Bang?"> Big Bang</button>
+
+        <button class="suggest-btn" data-q="¿Qué es la materia oscura?"> Materia oscura</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<nav class="tabs-bar" id="portalBar" aria-label="Secciones">
+
+  <button class="tab-btn warp-tab" data-tab="tab1"><span class="rail-icon"></span><span class="rail-name">Inicio</span></button>
+
+  <button class="tab-btn warp-tab" data-tab="tab2"><span class="rail-icon"></span><span class="rail-name">Aula Virtual</span></button>
+
+  <button class="tab-btn warp-tab" data-tab="tab13"><span class="rail-icon"></span><span class="rail-name">Tienda</span></button>
+
+  <button class="tab-btn warp-tab" data-tab="tab3"><span class="rail-icon"></span><span class="rail-name">Planetas</span></button>
+
+  <button class="tab-btn warp-tab" data-tab="tab4"><span class="rail-icon"></span><span class="rail-name">Gravedad</span></button>
+
+  <button class="tab-btn warp-tab" data-tab="tab5"><span class="rail-icon"></span><span class="rail-name">Calculadoras</span></button>
+
+  <button class="tab-btn warp-tab" data-tab="tab6"><span class="rail-icon"></span><span class="rail-name">El Cometa</span></button>
+
+  <button class="tab-btn warp-tab" data-tab="tab7"><span class="rail-icon">️</span><span class="rail-name">Recursos</span></button>
+
+  <button class="tab-btn warp-tab" data-tab="tab9"><span class="rail-icon"></span><span class="rail-name">Cuestionario</span></button>
+
+  <button class="tab-btn warp-tab" data-tab="tab10"><span class="rail-icon"></span><span class="rail-name">Asteroides</span></button>
+
+  <button class="tab-btn warp-tab" data-tab="tab11"><span class="rail-icon"></span><span class="rail-name">Reunión</span></button>
+
+  <button class="tab-btn warp-tab" data-tab="tab16"><span class="rail-icon"></span><span class="rail-name">Quiénes Somos</span></button>
+
+  <button class="tab-btn warp-tab" data-tab="tab12"><span class="rail-icon"></span><span class="rail-name">Soporte</span></button>
+
+  <div class="search-wrapper">
+
+    <input type="text" id="globalSearch" placeholder="Buscar..." aria-label="Buscar">
+
+    <button id="globalSearchBtn" aria-label="Buscar"></button>
+
+  </div>
+
+</nav>
+
+
+
+<main class="main-content" id="main">
+
+
+
+<!-- TAB 1: INICIO  HUB CENTRAL -->
+
+<div id="tab1" class="tab-content active">
+
+
+
+  <section class="hub">
+
+    <header class="hub-head">
+
+      <div>
+
+        <div class="mono-label">Control de misión</div>
+
+        <h2 id="welcomeHeading">Bienvenido a Astronomía Caracas</h2>
+
+        <p class="hub-sub">Seis estaciones para explorar el universo. Elige tu destino.</p>
+
+      </div>
+
+      <div class="hub-stats">
+
+        <div class="hub-stat"><strong id="visitasTotales">0</strong><span>Visitas totales</span></div>
+
+        <div class="hub-stat"><strong id="visitasHoy">0</strong><span>Visitas hoy</span></div>
+
+      </div>
+
+    </header>
+
+    <div class="hub-grid">
+
+      <a href="#" class="hub-card" data-tab="tab2">
+
+        <span class="hub-num">01</span>
+
+        <span class="hub-icon"></span>
+
+        <span class="hub-title">Aprender</span>
+
+        <span class="hub-desc">Aula virtual con cursos, videos, evaluaciones y biblioteca PDF.</span>
+
+        <span class="hub-go">Acceder </span>
+
+      </a>
+
+      <a href="#" class="hub-card" data-tab="tab3">
+
+        <span class="hub-num">02</span>
+
+        <span class="hub-icon"></span>
+
+        <span class="hub-title">Explorar</span>
+
+        <span class="hub-desc">Sistema solar interactivo con fichas y datos de cada planeta.</span>
+
+        <span class="hub-go">Acceder </span>
+
+      </a>
+
+      <a href="#" class="hub-card" data-tab="tab4">
+
+        <span class="hub-num">03</span>
+
+        <span class="hub-icon"></span>
+
+        <span class="hub-title">Simular</span>
+
+        <span class="hub-desc">Simulador de gravedad Tierra–Luna con órbitas en tiempo real.</span>
+
+        <span class="hub-go">Acceder </span>
+
+      </a>
+
+      <a href="#" class="hub-card" data-tab="tab5">
+
+        <span class="hub-num">04</span>
+
+        <span class="hub-icon"></span>
+
+        <span class="hub-title">Calcular</span>
+
+        <span class="hub-desc">Telescopio, velocidad de escape, agujeros negros y unidades.</span>
+
+        <span class="hub-go">Acceder </span>
+
+      </a>
+
+      <a href="#" class="hub-card" data-tab="tab10">
+
+        <span class="hub-num">05</span>
+
+        <span class="hub-icon"></span>
+
+        <span class="hub-title">Jugar</span>
+
+        <span class="hub-desc">Misión Asteroides: pilota, esquiva y compite por el récord.</span>
+
+        <span class="hub-go">Acceder </span>
+
+      </a>
+
+      <a href="#" class="hub-card" data-tab="tab6">
+
+        <span class="hub-num">06</span>
+
+        <span class="hub-icon"></span>
+
+        <span class="hub-title">Comunidad</span>
+
+        <span class="hub-desc">El Cometa, el periódico astronómico, eventos y misiones.</span>
+
+        <span class="hub-go">Acceder </span>
+
+      </a>
+
+    </div>
+
+    <div class="hub-links">
+
+      <span class="mono-label">También disponible</span>
+
+      <a href="#" class="hub-link" data-tab="tab13"> Tienda</a>
+
+      <a href="#" class="hub-link" data-tab="tab9"> Cuestionario</a>
+
+      <a href="#" class="hub-link" data-tab="tab7">️ Recursos</a>
+
+      <a href="#" class="hub-link" data-tab="tab11"> Reunión</a>
+
+      <a href="#" class="hub-link" data-tab="tab16"> Quiénes Somos</a>
+
+      <a href="#" class="hub-link" data-tab="tab12"> Soporte</a>
+
+    </div>
+
+  </section>
+
+
+
+  <div class="home-grid">
+
+    <div>
+
+      <div class="card home-dash-card">
+
+        <h3> Fase Lunar Actual</h3>
+
+        <div class="moon-container">
+
+          <canvas id="moonCanvas" class="moon-canvas" width="180" height="180"></canvas>
+
+          <div class="moon-info" id="moonInfo">Cargando...</div>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="card home-dash-card" style="border-color:var(--accent);border-width:2px;background:linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02));">
+
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+
+          <span style="font-size:2.5rem;"></span>
+
+          <div>
+
+            <h3 style="margin:0;">Biblioteca Astronómica</h3>
+
+            <p style="color:var(--text-secondary);font-size:0.85rem;margin:0.25rem 0 0.5rem;">Documentos, guías y material de estudio en PDF</p>
+
+            <button class="btn btn-primary btn-sm" id="goToBibliotecaBtn"> Ir a la Biblioteca </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="card home-dash-card">
+
+        <h3> Objeto Espacial Aleatorio</h3>
+
+        <div class="space-object-card" id="randomSpaceObject">
+
+          <p style="font-size:0.9rem;opacity:0.7;">Haz clic para descubrir</p>
+
+          <button id="randomSpaceBtn" class="btn btn-primary btn-sm"> ¡Descubrir!</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <div>
+
+      <div class="card home-dash-card">
+
+        <h3> Efemérides</h3>
+
+        <p id="efemeridesText" style="margin:0.5rem 0 0;">Cargando...</p>
+
+      </div>
+
+
+
+      <div class="card home-dash-card">
+
+        <h3> Sabías que...</h3>
+
+        <div class="fact-card" id="factDisplay">Cargando...</div>
+
+        <div class="fact-nav">
+
+          <button class="btn btn-sm btn-secondary" id="prevFactBtn"> Anterior</button>
+
+          <span id="factCounter" style="color:var(--text-secondary);font-size:0.85rem;">1 / 20</span>
+
+          <button class="btn btn-sm btn-secondary" id="nextFactBtn">Siguiente </button>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="card home-dash-card">
+
+        <h3> Hoy en la Historia Espacial</h3>
+
+        <div class="space-history">
+
+          <span id="spaceHistoryText">Cargando...</span>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="card home-dash-card">
+
+        <h3> Eventos Astronómicos 2026</h3>
+
+        <div id="eventosAstronomicos"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <h3> Planetario Stellarium</h3>
+
+    <div class="iframe-fallback">
+
+      <div class="stellarium-rotate-msg"> Gira el teléfono a horizontal para mejor experiencia</div>
+
+      <iframe src="https://stellarium-web.org/" style="width:100%;height:450px;border-radius:var(--radius);border:1px solid var(--border);" loading="lazy" title="Stellarium" sandbox="allow-scripts allow-same-origin allow-popups" allowfullscreen></iframe>
+
+      <div class="iframe-fallback-msg"> Si el planetario no carga, visítalo en <a href="https://stellarium-web.org/" target="_blank">stellarium-web.org</a></div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="home-grid">
+
+    <div class="card home-dash-card">
+
+      <h3> II Olimpiada Venezolana de Astronomía 2026</h3>
+
+      <p>El Ministerio del Poder Popular para Ciencia y Tecnología (Mincyt) y el Programa Nacional Semilleros Científicos invitan a jóvenes entre 12 y 19 años a participar.</p>
+
+      <p><strong>Inscripciones:</strong> Hasta el 12 de enero de 2026. Tres etapas: estadal, regional y nacional.</p>
+
+    </div>
+
+    <div class="card home-dash-card">
+
+      <h3> CIDATA</h3>
+
+      <p>Fundación Centro de Investigaciones de Astronomía y Tecnologías Aplicadas "Francisco J. Duarte". En 2025 alcanzó un impacto histórico con más de 30 mil personas atendidas.</p>
+
+      <p>Visita: <a href="https://cidata.gob.ve/" target="_blank">cidata.gob.ve</a></p>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <h3> Misiones Espaciales Destacadas</h3>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;" id="misionesContainer"></div>
+
+  </div>
+
+</div>
+
+
+
+<!-- TAB 2: AULA VIRTUAL + BIBLIOTECA -->
+
+<div id="tab2" class="tab-content">
+
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+
+    <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+
+      <h2 style="margin:0;"> Aula Virtual</h2>
+
+      <span class="hero-badge" style="font-size:0.75rem;"> Aprendizaje</span>
+
+    </div>
+
+    <p style="color:var(--text-secondary);margin-top:0.5rem;">Cursos de astronomía con lecciones, videos, evaluación y biblioteca de documentos PDF. Todo en un solo lugar.</p>
+
+  </div>
+
+
+
+  <div class="aula-sub-bar" id="aulaSubBar">
+
+    <button class="aula-sub-btn active" data-aula-tab="courses"> Cursos</button>
+
+    <button class="aula-sub-btn" data-aula-tab="biblioteca"> Biblioteca</button>
+
+  </div>
+
+
+
+  <!-- SUB-TAB: CURSOS -->
+
+  <div id="aulaCoursesTab" class="aula-sub-content active">
+
+    <div id="studentDashboard" class="card" style="display:none;">
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+
+        <h2 style="margin:0;"> Panel de Estudiante</h2>
+
+        <button class="btn btn-sm btn-secondary" id="logoutStudentBtn">Cerrar sesión</button>
+
+      </div>
+
+      <div id="studentProgress" style="margin-top:0.75rem;"></div>
+
+    </div>
+
+
+
+    <div id="coursesContainer"></div>
+
+
+
+    <div id="courseDetailView" style="display:none;">
+
+      <button class="btn btn-sm btn-secondary" id="backToCoursesBtn" style="margin-bottom:1rem;"> Volver a cursos</button>
+
+      <div id="courseDetailContent"></div>
+
+
+
+      <div id="courseGeniallyContainer" class="card" style="margin-top:1rem;"></div>
+
+
+
+      <div class="card" id="courseForosContainer">
+
+        <h2> Foros del Curso</h2>
+
+        <div id="courseForosTabs" style="display:flex;gap:0.5rem;margin-bottom:1rem;"></div>
+
+        <div id="courseForosContent"></div>
+
+      </div>
+
+
+
+      <div class="card" id="courseTutorContainer">
+
+        <h2> Tutor Virtual IA</h2>
+
+        <p style="color:var(--text-secondary);font-size:0.9rem;">Pregunta sobre el contenido del curso al asistente de astronomía.</p>
+
+        <div class="chat-box" id="tutorChatBox" style="height:250px;">
+
+          <div class="chat-msg bot"> ¡Hola! Soy tu tutor virtual. Pregúntame sobre astronomía.</div>
+
+        </div>
+
+        <div style="display:flex;gap:0.5rem;">
+
+          <input class="form-input" type="text" id="tutorQuestion" placeholder="Ej: ¿Qué es una estrella binaria?" style="flex:1;">
+
+          <button class="btn btn-primary" id="tutorAskBtn">Preguntar</button>
+
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.75rem;">
+
+          <button class="suggest-btn tutor-suggest" data-q="¿Qué aprendí en este módulo?"> Resumen</button>
+
+          <button class="suggest-btn tutor-suggest" data-q="Dame un ejemplo práctico de este tema"> Ejemplo</button>
+
+          <button class="suggest-btn tutor-suggest" data-q="¿Qué debo repasar para el examen?"> Repaso</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- SUB-TAB: BIBLIOTECA -->
+
+  <div id="aulaBibliotecaTab" class="aula-sub-content">
+
+    <div class="card" id="bibliotecaStatsCard">
+
+      <div style="display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;">
+
+        <div style="text-align:center;"><div style="font-size:2rem;font-weight:800;color:var(--accent);" id="bibliotecaTotalDocs">0</div><div style="font-size:0.85rem;color:var(--text-secondary);">Documentos</div></div>
+
+        <div style="text-align:center;"><div style="font-size:2rem;font-weight:800;color:var(--accent);" id="bibliotecaTotalDownloads">0</div><div style="font-size:0.85rem;color:var(--text-secondary);">Descargas</div></div>
+
+        <div style="text-align:center;"><div style="font-size:2rem;font-weight:800;color:var(--accent);" id="bibliotecaTotalCategorias">0</div><div style="font-size:0.85rem;color:var(--text-secondary);">Categorías</div></div>
+
+      </div>
+
+    </div>
+
+
+
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+
+      <input type="text" id="biblioSearch" placeholder=" Buscar en biblioteca..." class="form-input" style="flex:1;min-width:200px;margin:0;">
+
+    </div>
+
+
+
+    <div class="biblioteca-grid" id="bibliotecaContainer">
+
+      <div class="loader" style="grid-column:1/-1;">Cargando biblioteca...</div>
+
+    </div>
+
+
+
+    <div class="modal-overlay" id="biblioViewerModal">
+
+      <div class="modal-box biblio-viewer-box" style="max-width:400px;text-align:center;">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+
+          <h3 id="biblioViewerTitle" style="margin:0;font-size:1.1rem;">Documento</h3>
+
+          <button class="btn btn-sm btn-secondary" id="biblioViewerClose"></button>
+
+        </div>
+
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1.5rem;">Haz clic en descargar para obtener el PDF.</p>
+
+        <div style="display:flex;gap:0.5rem;justify-content:center;">
+
+          <button class="btn btn-primary" id="biblioDownloadBtn">️ Descargar PDF</button>
+
+          <button class="btn btn-secondary" id="biblioViewerCloseBtn">Cerrar</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- TAB 13: MARKETPLACE -->
+
+<div id="tab13" class="tab-content">
+
+  <div class="card" style="padding:1.5rem;">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem;">
+
+      <div style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;">
+
+        <h2 style="margin:0;font-size:1.3rem;"> Tienda Astronómica</h2>
+
+        <span id="mpCount" style="font-size:.78rem;color:var(--text-secondary);background:var(--bg-card);padding:.2rem .6rem;border-radius:20px;border:1px solid var(--border);"></span>
+
+      </div>
+
+      <select id="mpSort" class="form-input" style="width:auto;margin:0;font-size:.82rem;padding:.35rem .6rem;" onchange="renderMarketplace()">
+
+        <option value="newest"> Más nuevos</option>
+
+        <option value="price_asc"> Menor precio</option>
+
+        <option value="price_desc"> Mayor precio</option>
+
+      </select>
+
+    </div>
+
+    <div id="mpCategoryChips" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem;"></div>
+
+    <div style="display:flex;gap:.5rem;margin-bottom:1rem;">
+
+      <input type="text" id="mpSearch" class="form-input" placeholder=" Buscar productos..." oninput="renderMarketplace()" style="flex:1;min-width:180px;margin:0;">
+
+    </div>
+
+    <div class="product-grid" id="marketplaceGrid"></div>
+
+  </div>
+
+</div>
+
+
+
+<!-- Modal de detalle de producto -->
+
+<div id="mpDetailModal" class="modal-overlay" onclick="if(event.target===this)closeMpDetail()">
+
+  <div class="modal-box" style="max-width:520px;">
+
+    <div style="display:flex;justify-content:flex-end;margin-bottom:.5rem;">
+
+      <button class="btn btn-sm btn-secondary" onclick="closeMpDetail()" style="padding:.2rem .5rem;"></button>
+
+    </div>
+
+    <div id="mpDetailBody"></div>
+
+  </div>
+
+</div>
+
+
+
+<!-- TAB 3: PLANETAS -->
+
+<div id="tab3" class="tab-content">
+
+  <header class="sector-hero sector-hero--cyan">
+
+    <p class="sector-kicker">Sector 03 · Sistema Solar</p>
+
+    <h2 class="sector-title">Explora los <span>planetas</span></h2>
+
+    <p class="sector-sub">Un recorrido interactivo por nuestro vecindario cósmico. Selecciona un planeta para ver sus datos reales y compara su tamaño, gravedad y órbita.</p>
+
+  </header>
+
+
+
+  <section class="card glass-card sector-card">
+
+    <div class="sector-card-head">
+
+      <div>
+
+        <p class="eyebrow">Simulador interactivo</p>
+
+        <h3 class="sector-card-title">Órbitas del sistema solar</h3>
+
+        <p class="sector-card-desc">Haz clic sobre un planeta para ver su ficha. Usa los controles para pausar la animación o mostrar etiquetas.</p>
+
+      </div>
+
+      <div class="sim-toolbar" aria-label="Controles del simulador">
+
+        <button class="btn btn-sm btn-astro" id="togglePlanetSpeedBtn" type="button">Pausar</button>
+
+        <button class="btn btn-sm btn-astro" id="togglePlanetLabelsBtn" type="button">Ocultar nombres</button>
+
+      </div>
+
+    </div>
+
+    <div class="solar-layout">
+
+      <div class="sim-frame sim-frame--square">
+
+        <canvas id="planetsCanvas" width="500" height="500" aria-label="Simulador del sistema solar" role="img"></canvas>
+
+      </div>
+
+      <aside class="detail-panel planet-detail-panel" id="planetDetailPanel" aria-live="polite">
+
+        <p class="eyebrow">Ficha del planeta</p>
+
+        <h3 id="planetDetailName" class="detail-title">Tierra</h3>
+
+        <p id="planetDetailDesc" class="detail-desc">Nuestro hogar, el único planeta conocido con vida.</p>
+
+        <div class="detail-grid" id="planetDetailGrid"></div>
+
+      </aside>
+
+    </div>
+
+  </section>
+
+
+
+  <section class="card glass-card sector-card">
+
+    <div class="sector-card-head">
+
+      <div>
+
+        <p class="eyebrow">Guía rápida</p>
+
+        <h3 class="sector-card-title">Planetas en un vistazo</h3>
+
+        <p class="sector-card-desc">Selecciona una tarjeta para cargar su ficha en el simulador.</p>
+
+      </div>
+
+    </div>
+
+    <div class="planet-grid" id="planetDataGrid"></div>
+
+  </section>
+
+
+
+  <section class="card glass-card sector-card">
+
+    <div class="sector-card-head">
+
+      <div>
+
+        <p class="eyebrow">Calculadora</p>
+
+        <h3 class="sector-card-title">Tu edad y peso en otros mundos</h3>
+
+        <p class="sector-card-desc">Comprueba cómo cambian el peso y la edad según la gravedad y el año de cada planeta.</p>
+
+      </div>
+
+    </div>
+
+    <form class="aw-form aw-form--inline" onsubmit="return false;">
+
+      <label class="form-label" for="userAge">Edad (años)
+
+        <input class="form-input" type="number" id="userAge" value="20" min="1" max="120" inputmode="numeric">
+
+      </label>
+
+      <label class="form-label" for="userWeight">Peso (kg)
+
+        <input class="form-input" type="number" id="userWeight" value="70" min="1" max="500" inputmode="numeric">
+
+      </label>
+
+      <button class="btn btn-primary" id="calcAgeWeightBtn" type="button">Calcular</button>
+
+    </form>
+
+    <div id="ageWeightResults">
+
+      <div class="grid-3" id="ageWeightGrid"></div>
+
+    </div>
+
+  </section>
+
+
+
+  <section class="card glass-card sector-card">
+
+    <div class="sector-card-head">
+
+      <div>
+
+        <p class="eyebrow">Datos comparativos</p>
+
+        <h3 class="sector-card-title">Comparativa de planetas</h3>
+
+        <p class="sector-card-desc">Valores de referencia para comparar los principales cuerpos del sistema solar.</p>
+
+      </div>
+
+    </div>
+
+    <div class="table-wrap" tabindex="0" aria-label="Tabla comparativa de planetas, desplázate horizontalmente">
+
+      <table class="comparison-table">
+
+        <thead><tr><th>Planeta</th><th>Diámetro</th><th>Masa</th><th>Gravedad</th><th>Día</th><th>Año</th><th>Lunas</th><th>Temp. media</th></tr></thead>
+
+        <tbody id="comparisonBody"></tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+
+<!-- TAB 4: GRAVEDAD -->
+
+<div id="tab4" class="tab-content">
+
+  <header class="sector-hero sector-hero--violet">
+
+    <p class="sector-kicker">Sector 04 · Física Celeste</p>
+
+    <h2 class="sector-title">Gravedad en <span>órbita</span></h2>
+
+    <p class="sector-sub">Visualiza cómo la distancia afecta la velocidad orbital. Ajusta la órbita de la Luna y observa el cambio en tiempo real.</p>
+
+  </header>
+
+
+
+  <section class="card glass-card sector-card">
+
+    <div class="sector-card-head">
+
+      <div>
+
+        <p class="eyebrow">Simulador interactivo</p>
+
+        <h3 class="sector-card-title">Sistema Tierra–Luna</h3>
+
+        <p class="sector-card-desc">Mueve el control de distancia para ver cómo varía la velocidad orbital. Puedes pausar, mostrar estela o la cuadrícula de referencia.</p>
+
+      </div>
+
+      <div class="sim-toolbar" aria-label="Controles del simulador de gravedad">
+
+        <button class="btn btn-sm btn-astro" id="toggleGravitySpeedBtn" type="button">Pausar</button>
+
+        <button class="btn btn-sm btn-astro" id="toggleGravityTrailBtn" type="button">Ocultar estela</button>
+
+        <button class="btn btn-sm btn-astro" id="toggleGravityGridBtn" type="button">Mostrar cuadrícula</button>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="gravity-layout">
+
+      <div class="sim-frame sim-frame--wide">
+
+        <canvas id="simuladorCanvas" width="600" height="400" aria-label="Simulador de órbita Tierra-Luna" role="img"></canvas>
+
+      </div>
+
+      <div class="gravity-panel">
+
+        <div class="gravity-slider-block">
+
+          <label class="form-label" for="distanciaLuna">Distancia Tierra–Luna</label>
+
+          <input type="range" id="distanciaLuna" min="50" max="400" value="384" step="1" class="slider-astro" aria-describedby="distanciaValor">
+
+          <div class="slider-meta"><span>50.000 km</span><span id="distanciaValor" class="slider-value">384,000 km</span><span>400.000 km</span></div>
+
+        </div>
+
+        <div class="gravity-stats">
+
+          <div id="infoVelocidad" class="result-box stat-box" aria-live="polite"></div>
+
+          <div id="gravityDetail" class="gravity-detail"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+
+<!-- TAB 5: CALCULADORAS -->
+
+<div id="tab5" class="tab-content">
+
+  <div class="card">
+
+    <h2> Calculadora de Telescopio</h2>
+
+    <p style="color:var(--text-secondary);">Calcula el aumento, magnitud límite y campo real según diámetro, focal y ocular.</p>
+
+    <label class="form-label">Diámetro (mm)</label>
+
+    <input class="form-input" type="number" id="diametroCalc" value="150">
+
+    <label class="form-label">Distancia focal (mm)</label>
+
+    <input class="form-input" type="number" id="focalCalc" value="1200">
+
+    <label class="form-label">Ocular (mm)</label>
+
+    <input class="form-input" type="number" id="ocularCalc" value="25">
+
+    <button class="btn btn-primary" id="calcTelescopioBtn" style="margin-top:0.5rem;">Calcular</button>
+
+    <div id="resultadoCalc" class="result-box">Aumento: --x | Magnitud límite: -- | Campo real: --°</div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <h2> Conversor de Unidades Astronómicas</h2>
+
+    <p style="color:var(--text-secondary);">Convierte entre UA, km, pársecs y años luz.</p>
+
+    <div class="grid-2">
+
+      <div><label class="form-label">UA</label><input class="form-input" type="number" id="ua" value="1"></div>
+
+      <div><label class="form-label">Kilómetros</label><input class="form-input" type="number" id="km" value="149597870.7"></div>
+
+      <div><label class="form-label">Pársecs</label><input class="form-input" type="number" id="pc" value="4.848e-6"></div>
+
+      <div><label class="form-label">Años Luz</label><input class="form-input" type="number" id="ly" value="1.581e-5"></div>
+
+    </div>
+
+    <button class="btn btn-primary" id="convertirAstro">Convertir</button>
+
+    <div id="resultConversor" class="result-box">1 UA = 149,597,871 km</div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <h2>️ Calculadora de Agujero Negro</h2>
+
+    <p style="color:var(--text-secondary);">Calcula el radio de Schwarzschild según la masa.</p>
+
+    <label class="form-label">Masa (masas solares)</label>
+
+    <input class="form-input" type="number" id="bhMass" value="10" min="1">
+
+    <button class="btn btn-primary" id="calcBHBtn">Calcular</button>
+
+    <div id="resultBH" class="result-box">Radio de Schwarzschild: 29.5 km</div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <h2> Velocidad de Escape</h2>
+
+    <p style="color:var(--text-secondary);">Calcula la velocidad para escapar de la gravedad de un cuerpo celeste.</p>
+
+    <label class="form-label">Masa (kg)</label>
+
+    <input class="form-input" type="number" id="escMass" value="5.972e24">
+
+    <label class="form-label">Radio (km)</label>
+
+    <input class="form-input" type="number" id="escRadius" value="6371">
+
+    <button class="btn btn-primary" id="calcEscBtn">Calcular</button>
+
+    <div id="resultEsc" class="result-box">Velocidad de escape: 11.19 km/s</div>
+
+  </div>
+
+</div>
+
+
+
+<!-- TAB 6: EL COMETA -->
+
+<div id="tab6" class="tab-content">
+
+  <div class="card">
+
+    <h2> El Cometa  Periódico Astronómico</h2>
+
+    <div id="customNewsContainer"></div>
+
+
+
+  </div>
+
+  <div class="card">
+
+    <h2> Imagen Astronómica del Día (NASA)</h2>
+
+    <div id="apodContainer"><div class="loader">Cargando...</div></div>
+
+  </div>
+
+</div>
+
+
+
+<!-- TAB 7: RECURSOS -->
+
+<div id="tab7" class="tab-content">
+
+  <div class="card">
+
+    <h2> Galería del Sistema Solar</h2>
+
+    <div class="gallery-grid" id="sistemaSolarGallery"></div>
+
+  </div>
+
+</div>
+
+
+
+<!-- TAB 9: CUESTIONARIO -->
+
+<div id="tab9" class="tab-content">
+
+  <div class="card">
+
+    <h2> Desafío de 100 Preguntas</h2>
+
+    <p style="color:var(--text-secondary);">Responde las 100 preguntas de astronomía sin fallar. Cada acierto suma un punto. Si fallas, se guarda tu puntuación en el ranking.</p>
+
+    <div id="quizStartSection">
+
+      <button class="btn btn-success" id="startQuizBtn" style="margin-top:0.5rem;"> Comenzar Desafío</button>
+
+    </div>
+
+    <div id="quizSection" style="display:none;">
+
+      <div class="quiz-header">
+
+        <h3>Jugador: <strong><span id="displayName"></span></strong></h3>
+
+        <h3>Pregunta <strong><span id="currentQuestionNumber">1</span>/100</strong></h3>
+
+        <h3 class="timer" id="quizTimer">⏱️ 15s</h3>
+
+      </div>
+
+      <div class="progress-bar">
+
+        <div class="progress-fill" id="progressFill" style="width:1%;"></div>
+
+      </div>
+
+      <div id="questionContainer">
+
+        <p id="questionText" style="font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;"></p>
+
+        <div id="optionsContainer"></div>
+
+      </div>
+
+      <div id="quizMessage" class="result-box" style="display:none;"></div>
+
+      <button id="nextQuestionBtn" class="btn btn-primary" style="display:none;margin-top:1rem;">Siguiente </button>
+
+    </div>
+
+    <div style="margin-top:2rem;">
+
+      <h3> Ranking del Día</h3>
+
+      <ul id="rankingList" class="ranking-list"><li>Cargando...</li></ul>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- TAB 10: ASTEROIDES -->
+
+<div id="tab10" class="tab-content">
+
+  <div class="card">
+
+    <h2> Asteroides: Edición Definitiva</h2>
+
+    <p style="color:var(--text-secondary);margin-bottom:1rem;">️ <kbd></kbd><kbd></kbd> girar &nbsp;|&nbsp; <kbd></kbd> propulsar &nbsp;|&nbsp; <kbd></kbd> frenar &nbsp;|&nbsp; <kbd>Espacio</kbd> disparar &nbsp;|&nbsp; <kbd>P</kbd> pausa &nbsp;|&nbsp; <kbd>Enter</kbd> iniciar</p>
+
+    <div class="game-container">
+
+      <div class="canvas-container" style="width:100%;position:relative;">
+
+        <canvas id="gameCanvas" width="800" height="800"></canvas>
+
+        <div class="game-name-input" id="gameNameInput">
+
+          <h3> ¡Nuevo récord!</h3>
+
+          <p style="color:#fff;margin-bottom:0.5rem;">Puntuación: <strong id="finalScoreDisplay" style="color:var(--accent);">0</strong></p>
+
+          <input class="form-input" type="text" id="gamePlayerName" placeholder="Tu nombre" maxlength="20" style="text-align:center;">
+
+          <button class="btn btn-primary" id="submitGameScoreBtn">Guardar</button>
+
+        </div>
+
+        <div class="game-over-overlay" id="gameOverOverlay">
+
+          <h2> FIN DEL JUEGO</h2>
+
+          <p>Puntuación: <strong id="goScore">0</strong></p>
+
+          <p style="font-size:0.85rem;opacity:0.6;">Presiona "Reiniciar" para jugar de nuevo</p>
+
+        </div>
+
+      </div>
+
+      <div class="mobile-controls">
+
+        <div class="joystick-zone" id="joystickZone">
+
+          <div class="joystick-base">
+
+            <div class="joystick-knob" id="joystickKnob"></div>
+
+          </div>
+
+        </div>
+
+        <button class="shoot-btn" id="mobileShootBtn"><span>Disparar</span></button>
+
+      </div>
+
+      <p class="mobile-hint">Arrastra el joystick para moverte · toca el lado derecho del juego para disparar</p>
+
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;align-items:center;margin:0.75rem 0;">
+
+        <button class="btn btn-success" id="startGameBtn">️ Iniciar Juego</button>
+
+        <button class="btn btn-secondary" id="restartGameBtn" style="display:none;"> Reiniciar</button>
+
+        <button class="btn btn-secondary" id="pauseGameBtn" style="display:none;">⏸️ Pausa</button>
+
+        <button class="btn btn-secondary" id="fullscreenBtn"> Pantalla Completa</button>
+
+      </div>
+
+      <div style="margin-top:1rem;width:100%;">
+
+        <h3> Ranking de Asteroides</h3>
+
+        <ul id="gameRankingList" class="ranking-list"><li>Cargando...</li></ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- TAB 11: REUNIN -->
+
+<div id="tab11" class="tab-content">
+
+  <div class="card" style="text-align:center;padding:2rem;">
+
+    <div style="font-size:3rem;margin-bottom:0.5rem;"></div>
+
+    <h2>Sala de Reunión</h2>
+
+    <p style="color:var(--text-secondary);margin-bottom:1.5rem;max-width:400px;margin-left:auto;margin-right:auto;">nete a nuestra reunión semanal de astronomía. Haz click en el botón para entrar directamente a la sala.</p>
+
+    <a id="meetLink" href="#" target="_blank" class="btn btn-primary" style="font-size:1.1rem;padding:0.8rem 2rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;">
+
+       Unirse a la Reunión
+
+    </a>
+
+    <p id="meetRoomMeta" style="color:var(--text-secondary);font-size:0.8rem;margin-top:1rem;">Se abrirá Google Meet en una nueva pestaña</p>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <h2> Reunión Semanal</h2>
+
+    <div class="call-card" style="padding:1rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-secondary);">
+
+      <strong>Reunión semanal  Astronomía Caracas</strong>
+
+      <div style="font-size:0.85rem;color:var(--text-secondary);margin-top:0.25rem;">Charlaremos sobre astronomía. Todos pueden unirse.</div>
+
+    </div>
+
+  </div>
+
+
+
+</div>
+
+
+
+<!-- TAB 12: SOPORTE -->
+
+<div id="tab12" class="tab-content">
+
+  <div class="card">
+
+    <h2> Soporte y Ayuda</h2>
+
+    <p>WhatsApp: <a href="https://wa.me/584242102123" target="_blank">+58 424 2102123</a></p>
+
+    <p style="margin-top:0.5rem;color:var(--text-secondary);">Para reportar errores o sugerencias, abre un ticket de soporte y te responderemos a la brevedad.</p>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <h2> Abrir Ticket de Soporte</h2>
+
+    <p style="color:var(--text-secondary);font-size:0.9rem;">Describe tu problema o sugerencia y te responderemos.</p>
+
+    <input class="form-input" type="email" id="ticketEmail" placeholder="Tu correo electrónico">
+
+    <input class="form-input" type="text" id="ticketSubject" placeholder="Asunto" style="margin-top:0.5rem;">
+
+    <textarea class="form-input" id="ticketMessage" placeholder="Describe tu problema o sugerencia..." rows="4" style="margin-top:0.5rem;"></textarea>
+
+    <div id="ticketStatus" style="font-size:0.85rem;margin-top:0.3rem;"></div>
+
+    <button class="btn btn-primary" id="sendTicketBtn" style="margin-top:0.5rem;"> Enviar Ticket</button>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <h2> Chat General</h2>
+
+      <p style="color:var(--text-secondary);font-size:0.9rem;">Conversa con otros miembros de Astronomía Caracas.</p>
+
+    <div class="chat-box" id="generalChatBox" style="height:350px;">
+
+      <div class="chat-msg bot"> Bienvenido al chat general. Inicia sesión para participar.</div>
+
+    </div>
+
+    <div style="display:flex;gap:0.5rem;">
+
+      <input class="form-input" type="text" id="chatInput" placeholder="Escribe un mensaje..." style="flex:1;">
+
+      <button class="btn btn-primary" id="chatSendBtn">Enviar</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- TAB 16: QUINES SOMOS -->
+
+<div id="tab16" class="tab-content">
+
+  <div class="card" style="padding:2rem;text-align:center;">
+
+    <div style="font-size:3rem;margin-bottom:.5rem;">️</div>
+
+    <h2 style="margin-bottom:0.5rem;" id="aboutTitle">Quiénes Somos</h2>
+
+    <div id="aboutContent" style="max-width:700px;margin:0 auto;color:var(--text-secondary);line-height:1.8;">
+
+      <p>Cargando...</p>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+</main>
+
+
+
+<button class="back-to-top" id="backToTopBtn" aria-label="Volver arriba"></button>
+
+
+
+<button class="back-to-cosmos" id="backToCosmos" aria-label="Volver al universo"> <span>Volver al cosmos</span></button>
+
+
+
+<div class="toast-container" id="toastContainer"></div>
+
+
+
+<footer>
+
+  <div class="footer-grid">
+
+    <div>
+
+      <h3>️ Astronomía Caracas</h3>
+
+      <p>Portal interactivo de astronomía para estudiantes, curiosos y apasionados del espacio.</p>
+
+    </div>
+
+    <div>
+
+      <h3> Enlaces</h3>
+
+      <p><a href="https://cidata.gob.ve/" target="_blank">CIDATA</a></p>
+
+      <p><a href="https://mincyt.gob.ve/" target="_blank">Mincyt</a></p>
+
+      <p><a href="https://stellarium-web.org/" target="_blank">Stellarium</a></p>
+
+    </div>
+
+    <div>
+
+      <h3> Estadísticas</h3>
+
+      <p>Visitas totales: <strong id="footerVisitas">0</strong></p>
+
+      <p>Visitas hoy: <strong id="footerVisitasHoy">0</strong></p>
+
+    </div>
+
+
+
+  </div>
+
+  <hr style="border-color:var(--border);margin:1rem 0;">
+
+  <small>El Cometa · Astronomía Caracas © 2026</small>
+
+</footer>
+
+
+
+<!-- MODAL PROFILE -->
+
+<div class="modal-overlay" id="profileModal">
+
+  <div class="modal-box" style="max-width:400px;">
+
+    <h3 id="profileModalTitle">Mi Perfil</h3>
+
+    <div id="profileModalBody"></div>
+
+    <div class="modal-actions">
+
+      <button class="btn btn-secondary" id="profileLogoutBtn"> Cerrar sesión</button>
+
+      <button class="btn btn-primary" id="closeProfileBtn">Cerrar</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- AUTH GATE OVERLAY -->
+
+<div id="authGateOverlay">
+
+  <div class="gate-stars" id="gateStars"></div>
+
+  <div class="auth-gate-box">
+
+    <div class="gate-logo">
+
+      <div class="gate-logo-icon" aria-hidden="true"></div>
+
+      <h2>El Cometa</h2>
+
+      <p id="gateToggleText">Portal Astronómico de Caracas</p>
+
+    </div>
+
+
+
+    <div id="authGateLogin">
+
+      <div class="gate-field"><label for="gateLoginUser">Usuario</label><input type="text" id="gateLoginUser" placeholder="Tu usuario" autocomplete="username" autofocus onkeydown="if(event.key==='Enter')document.getElementById('gateLoginPass').focus()"></div>
+
+      <div class="gate-field"><label for="gateLoginPass">Contraseña</label><div class="gate-input-wrap"><input type="password" id="gateLoginPass" placeholder="Tu contraseña" autocomplete="current-password" onkeydown="if(event.key==='Enter')document.getElementById('gateLoginBtn').click()"><button type="button" class="gate-pass-toggle" onclick="gateTogglePassword(this)" aria-label="Mostrar clave">Ver</button></div></div>
+
+      <div class="gate-remember"><input type="checkbox" id="gateRemember"><label for="gateRemember">Recordarme</label></div>
+
+      <div id="gateLoginError" class="gate-error" role="alert" aria-live="polite"></div>
+
+      <button class="gate-btn" id="gateLoginBtn" onclick="window.gateLogin()">Ingresar</button>
+
+      <div class="gate-links">
+
+        <a href="#" id="gateShowRegister" onclick="event.preventDefault();window.gateShowRegister()">Crear cuenta</a>
+
+        <span class="sep">·</span>
+
+        <a href="#" id="gateShowForgot" onclick="event.preventDefault();window.gateShowForgot()" style="color:rgba(255,255,255,.3);">¿Olvidaste tu contraseña?</a>
+
+      </div>
+
+    </div>
+
+
+
+    <div id="authGateRegister" style="display:none;">
+
+      <p class="gate-hint">Crea tu cuenta para acceder al portal.</p>
+
+      <div class="gate-field"><label for="gateRegEmail">Correo electrónico</label><input type="email" id="gateRegEmail" placeholder="Correo electrónico"></div>
+
+      <div class="gate-field"><label for="gateRegUser">Usuario</label><input type="text" id="gateRegUser" placeholder="Usuario"></div>
+
+      <div class="gate-field"><label for="gateRegPass">Contraseña</label><input type="password" id="gateRegPass" placeholder="Contraseña" onkeydown="if(event.key==='Enter')document.getElementById('gateRegisterBtn').click()"></div>
+
+      <div id="gateRegError" class="gate-error" role="alert" aria-live="polite"></div>
+
+      <button class="gate-btn" id="gateRegisterBtn" onclick="window.gateRegister()">Registrarse</button>
+
+      <div class="gate-links">¿Ya tienes cuenta? <a href="#" id="gateShowLogin" onclick="event.preventDefault();window.gateShowLogin()">Iniciar Sesión</a></div>
+
+    </div>
+
+
+
+    <div id="authGateForgot" style="display:none;">
+
+      <p class="gate-hint">Ingresa tu correo para recuperar tu contraseña.</p>
+
+      <div class="gate-field"><label for="gateForgotEmail">Correo electrónico</label><input type="email" id="gateForgotEmail" placeholder="Tu correo electrónico"></div>
+
+      <div id="gateForgotError" class="gate-error" role="alert" aria-live="polite"></div>
+
+      <div id="gateForgotSuccess" class="gate-success" role="status" aria-live="polite"></div>
+
+      <button class="gate-btn" id="gateForgotBtn" onclick="window.gateForgot()">Enviar</button>
+
+      <div class="gate-footer"><a href="#" id="gateShowLogin2" onclick="event.preventDefault();window.gateShowLogin()"> Volver a Iniciar Sesión</a></div>
+
+    </div>
+
+
+
+    <div id="authGateReset" style="display:none;">
+
+      <p class="gate-hint">Elige tu nueva contraseña.</p>
+
+      <div class="gate-field"><label for="gateResetPass">Nueva contraseña</label><input type="password" id="gateResetPass" placeholder="Nueva contraseña"></div>
+
+      <div class="gate-field"><label for="gateResetPass2">Confirmar contraseña</label><input type="password" id="gateResetPass2" placeholder="Confirmar contraseña" onkeydown="if(event.key==='Enter')document.getElementById('gateResetBtn').click()"></div>
+
+      <div id="gateResetError" class="gate-error" role="alert" aria-live="polite"></div>
+
+      <div id="gateResetSuccess" class="gate-success" role="status" aria-live="polite"></div>
+
+      <button class="gate-btn" id="gateResetBtn" onclick="window.gateReset()">Cambiar Contraseña</button>
+
+      <div class="gate-footer"><a href="#" id="gateShowLogin3" onclick="event.preventDefault();window.gateShowLogin()"> Volver a Iniciar Sesión</a></div>
+
+    </div>
+
+
+
+    <div id="gateErrorBox" class="gate-error" role="alert" aria-live="polite"></div>
+
+  </div>
+
+<script>
+function gateTogglePassword(btn){var i=document.getElementById("gateLoginPass");if(!i)return;var show=i.type==="password";i.type=show?"text":"password";btn.textContent=show?"Ocultar":"Ver";btn.setAttribute("aria-label",show?"Ocultar clave":"Mostrar clave");i.focus();}
+</script>
+
+</div>
+
+
+
+<style>
+
+  @keyframes shoot { 0%{opacity:1;transform:translate(0,0)} 100%{opacity:0;transform:translate(-200px,200px)} }
+
+  .mp-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; overflow:hidden; cursor:pointer; transition:var(--transition); display:flex; flex-direction:column; position:relative; }
+
+  .mp-card:hover { border-color:var(--accent); }
+
+  .mp-card-img { width:100%; height:180px; object-fit:cover; background:var(--bg-secondary); display:block; }
+
+  .mp-card-img-placeholder { display:flex !important; align-items:center; justify-content:center; font-size:3rem; color:var(--text-secondary); opacity:.3; background:linear-gradient(135deg,var(--bg-secondary),var(--bg-card)); }
+
+  .mp-badge-new { position:absolute; top:8px; left:8px; background:rgba(34,197,94,.9); color:#fff; padding:2px 8px; border-radius:8px; font-size:.62rem; font-weight:700; letter-spacing:.3px; backdrop-filter:blur(4px); }
+
+  .mp-card-body { padding:.85rem .85rem .6rem; flex:1; display:flex; flex-direction:column; }
+
+  .mp-card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:.3rem; }
+
+  .mp-card-cat { display:inline-block; padding:2px 10px; border-radius:20px; font-size:.6rem; font-weight:700; letter-spacing:.3px; }
+
+  .mp-card-price { font-size:1.05rem; font-weight:800; color:var(--accent); }
+
+  .mp-card-title { margin:0 0 .25rem; font-size:.88rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  .mp-card-desc { margin:0 0 .4rem; font-size:.76rem; color:var(--text-secondary); line-height:1.4; flex:1; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+  .mp-card-methods { display:flex; flex-wrap:wrap; gap:.2rem; margin-bottom:.3rem; }
+
+  .mp-chip-sm { padding:1px 7px; border-radius:7px; font-size:.58rem; font-weight:500; background:rgba(255,255,255,.08); color:#ffffff; border:1px solid rgba(255,255,255,.12); }
+
+  .mp-card-footer { display:flex; justify-content:space-between; align-items:center; padding:.5rem .85rem; border-top:1px solid var(--border); margin:0 -.85rem -.6rem; font-size:.72rem; color:var(--text-secondary); }
+
+  .mp-modal-img { width:100%; max-height:220px; object-fit:cover; display:block; border-radius:14px 14px 0 0; }
+
+  .mp-modal-content { padding:.2rem .1rem; }
+
+  .mp-modal-top { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:.8rem; }
+
+  .mp-modal-title { margin:.3rem 0 0; font-size:1.15rem; }
+
+  .mp-modal-price { font-size:1.6rem; font-weight:800; color:var(--accent); white-space:nowrap; }
+
+  .mp-modal-desc { margin:0; line-height:1.6; font-size:.88rem; }
+
+  .mp-modal-block { margin-bottom:.8rem; }
+
+  .mp-modal-label { font-size:.65rem; text-transform:uppercase; letter-spacing:.6px; color:var(--text-secondary); margin-bottom:.25rem; font-weight:700; }
+
+  .mp-modal-meta { font-size:.75rem; color:var(--text-secondary); margin:.8rem 0; padding:.5rem .8rem; background:var(--bg-secondary); border-radius:var(--radius-sm); }
+
+  .mp-modal-actions { display:flex; gap:.5rem; margin-top:1rem; justify-content:stretch; }
+
+  .mp-modal-actions .btn { flex:1; }
+
+  .btn-whatsapp { background:#25d366; color:#fff; border:none; padding:.6rem 1rem; border-radius:var(--radius-sm); font-weight:600; font-size:.85rem; cursor:pointer; text-decoration:none; text-align:center; transition:background .2s; }
+
+  .btn-whatsapp:hover { background:#1da851; }
+
+  .mp-chips { display:flex; flex-wrap:wrap; gap:.3rem; }
+
+  .mp-chip { padding:3px 11px; border-radius:12px; font-size:.76rem; font-weight:500; background:rgba(255,255,255,.07); color:#ffffff; border:1px solid rgba(255,255,255,.12); }
+
+  .mp-notes { padding:.6rem .8rem; border-radius:var(--radius-sm); background:var(--bg-primary); border:1px solid var(--border); font-size:.8rem; line-height:1.5; white-space:pre-wrap; }
+
+  .mp-cat-chip { padding:.3rem .7rem; border-radius:20px; font-size:.72rem; font-weight:600; cursor:pointer; border:1px solid var(--border); transition:background-color .2s ease,border-color .2s ease,color .2s ease; background:var(--bg-card); color:var(--text-secondary); }
+
+  .mp-cat-chip:hover { border-color:var(--accent); color:var(--text-primary); }
+
+  .mp-cat-chip.active { outline:2px solid var(--accent); outline-offset:1px; font-weight:700; }
+
+  .product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:1rem; }
+
+  @media(max-width:600px){ .product-grid { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.7rem; } .mp-card-img { height:130px; } .mp-card-title { font-size:.82rem; } .mp-card-price { font-size:.9rem; } }
+
+</style>
+
+
+
+<script src="js/config.js?v=13"></script>
+
+<script src="js/data.js?v=12"></script>
+
+<!-- <script src="js/astronomy-kb.js?v=13"></script> (omitido: no presente en build) -->
+
+<script src="js/app.js?v=64"></script>
+
+</body>
+
+</html>
+
+
+
+
+

@@ -1,0 +1,17 @@
+# Archivos locales
+.DS_Store
+Thumbs.db
+
+# Editor y sistemas
+.vscode/
+.idea/
+
+# Dependencias y salida
+node_modules/
+dist/
+
+# Variables y secretos
+.env
+.env.*
+*.key
+*.pem
