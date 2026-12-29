@@ -14,13 +14,6 @@ Recursos abiertos y herramientas interactivas en español para estudiar astronom
 
 No requiere dependencias ni compilación:
 
-```powershell
-cd "C:\Users\sebas\OneDrive\Desktop\Astroinformatica - Guia Completa"
-python -m http.server 8000
-```
-
-Abre `http://localhost:8000` en el navegador.
-
 También puedes publicar el directorio raíz en GitHub Pages, Cloudflare Pages o cualquier hosting de archivos estáticos.
 
 ## Estructura
